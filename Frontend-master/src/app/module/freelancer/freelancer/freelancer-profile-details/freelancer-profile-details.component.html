@@ -1,0 +1,125 @@
+<!-- Detailed Freelancer Profile Section -->
+<div class="container mt-4">
+  <div class="row">
+    <!-- Main Profile Details Column -->
+    <div class="col-lg-8">
+      <div class="card shadow-sm mb-4">
+        <div class="card-body">
+          <!-- Basic Info Section -->
+          <div class="d-flex align-items-center mb-4">
+            <!-- Profile Picture -->
+            <img src="https://via.placeholder.com/150" alt="Profile Picture" class="rounded-circle me-4" style="width: 150px; height: 150px;">
+
+            <!-- Name, Location, Time -->
+            <div>
+              <div class="d-flex align-items-center">
+                 <h4 class="mb-0 me-2">{{ name }}</h4>
+                 <a href="#" (click)="editNameLocation()"><i class="fas fa-pencil-alt text-muted"></i></a>
+              </div>
+              <p class="text-muted mb-1"><i class="fas fa-map-marker-alt me-2"></i>{{ location }}</p>
+              <p class="text-muted mb-0"><i class="fas fa-clock me-2"></i>{{ localTime }}</p>
+            </div>
+          </div>
+
+          <hr>
+
+          <!-- Title Section -->
+          <div class="mb-4">
+            <div class="d-flex justify-content-between align-items-center">
+              <h5 class="mb-0">Title</h5>
+              <a href="#" (click)="editTitle()"><i class="fas fa-pencil-alt text-muted"></i></a>
+            </div>
+            <p class="mt-2 mb-0">{{ title }}</p>
+          </div>
+
+           <hr>
+
+          <!-- Overview Section -->
+          <div class="mb-4">
+            <div class="d-flex justify-content-between align-items-center">
+              <h5 class="mb-0">Overview</h5>
+              <a href="#" (click)="editOverview()"><i class="fas fa-pencil-alt text-muted"></i></a>
+            </div>
+            <p class="mt-2 mb-0">{{ overview }}</p>
+          </div>
+
+           <hr>
+
+          <!-- Hourly Rate Section -->
+          <div class="mb-4">
+             <div class="d-flex justify-content-between align-items-center">
+                <h5 class="mb-0">Hourly rate</h5>
+                <a href="#" (click)="editHourlyRate()"><i class="fas fa-pencil-alt text-muted"></i></a>
+             </div>
+            <h6 class="mt-2 mb-0">${{ hourlyRate | number:'1.2-2' }}</h6>
+          </div>
+
+        </div>
+      </div>
+
+       <!-- Skills Section -->
+      <div class="card shadow-sm mb-4">
+        <div class="card-body">
+           <div class="d-flex justify-content-between align-items-center mb-3">
+              <h5 class="mb-0">Skills</h5>
+              <!-- <a href="#" (click)="editMyCategories()"><i class="fas fa-pencil-alt text-muted"></i></a> -->
+           </div>
+          <div class="d-flex flex-wrap gap-2">
+            <span *ngFor="let skill of skills" class="badge bg-secondary">{{ skill }}</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Work History Section -->
+      <div class="card shadow-sm mb-4">
+        <div class="card-body">
+           <div class="d-flex justify-content-between align-items-center mb-3">
+              <h5 class="mb-0">Work history</h5>
+              <a href="#" (click)="addWorkHistory()"><i class="fas fa-plus-circle text-success"></i></a>
+           </div>
+          <div *ngIf="workHistory.length === 0" class="text-muted">No items to display.</div>
+          <!-- Add loop for work history items here when available -->
+        </div>
+      </div>
+
+      <!-- Education Section -->
+      <div class="card shadow-sm mb-4">
+        <div class="card-body">
+           <div class="d-flex justify-content-between align-items-center mb-3">
+              <h5 class="mb-0">Education</h5>
+              <a href="#" (click)="addEducation()"><i class="fas fa-plus-circle text-success"></i></a>
+           </div>
+          <div *ngFor="let edu of education" class="mb-3">
+            <h6>{{ edu.institution }}</h6>
+            <p class="text-muted mb-0">{{ edu.degree }} {{ edu.duration }}</p>
+             <a href="#" class="me-2" (click)="editEducation(edu)"><i class="fas fa-pencil-alt text-muted"></i></a>
+             <a href="#" (click)="deleteEducation(edu)"><i class="fas fa-trash-alt text-danger"></i></a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Right Column: Languages Section -->
+    <div class="col-lg-4">
+      <div class="card shadow-sm mb-4">
+        <div class="card-body">
+          <div class="d-flex justify-content-between align-items-center mb-3">
+              <h5 class="mb-0">Languages</h5>
+              <a href="#" (click)="addLanguage()"><i class="fas fa-pencil-alt text-muted"></i></a>
+           </div>
+          <div *ngFor="let lang of languages" class="mb-2">
+            <strong>{{ lang.name }}:</strong> {{ lang.proficiency }}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Submit Button -->
+  <div class="row mb-4">
+    <div class="col text-center">
+      <button class="btn btn-success btn-lg" (click)="submitProfile()">Submit profile</button>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,317 @@
+/* Container and Background */
+.container-fluid {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  min-height: 100vh;
+  padding: 2rem 0;
+  position: relative;
+}
+
+.container-fluid::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: 
+    radial-gradient(circle at 25% 25%, rgba(255, 255, 255, 0.1) 0%, transparent 50%),
+    radial-gradient(circle at 75% 75%, rgba(255, 255, 255, 0.1) 0%, transparent 50%);
+  pointer-events: none;
+}
+
+/* Main Card Styling */
+.card {
+  background: rgba(255, 255, 255, 0.95) !important;
+  backdrop-filter: blur(15px);
+  border: none !important;
+  border-radius: 25px !important;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+  overflow: hidden;
+  transition: all 0.3s ease;
+  position: relative;
+  z-index: 1;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.2);
+}
+
+/* Card Header */
+.card h5 {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  margin: 0;
+  padding: 1.5rem 2rem;
+  font-size: 1.5rem;
+  font-weight: 700;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+  border-radius: 25px 25px 0 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.card h5::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  animation: shimmer 3s infinite;
+}
+
+@keyframes shimmer {
+  0% { left: -100%; }
+  100% { left: 100%; }
+}
+
+/* Card Body */
+.card-body {
+  padding: 2rem;
+  background: rgba(255, 255, 255, 0.98);
+}
+
+/* Table Styling */
+.table {
+  margin-bottom: 0;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  background: white;
+}
+
+.table thead {
+  background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+}
+
+.table thead th {
+  color: white;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding: 1.2rem 1rem;
+  border: none;
+  font-size: 0.9rem;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+  position: relative;
+}
+
+.table thead th::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.3);
+}
+
+/* Table Body Styling */
+.table tbody {
+  background: white;
+}
+
+.table tbody tr {
+  transition: all 0.3s ease;
+  border: none;
+}
+
+.table tbody tr:hover {
+  background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
+  transform: scale(1.01);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.table tbody td {
+  padding: 1.2rem 1rem;
+  vertical-align: middle;
+  border: none;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+  color: #2c3e50;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+/* Job Code Styling */
+.table tbody td:first-child {
+  font-weight: 700;
+  color: #667eea;
+  font-family: 'Courier New', monospace;
+  background: rgba(102, 126, 234, 0.05);
+  border-radius: 8px;
+  text-align: center;
+  font-size: 0.9rem;
+}
+
+/* Job Title Styling */
+.table tbody td:nth-child(2) {
+  font-weight: 600;
+  color: #2c3e50;
+  font-size: 1.05rem;
+}
+
+/* Job Description Styling */
+.table tbody td:last-child {
+  color: #5a6c7d;
+  line-height: 1.6;
+  max-width: 300px;
+  word-wrap: break-word;
+}
+
+/* Striped Rows Enhancement */
+.table-striped tbody tr:nth-of-type(odd) {
+  background: rgba(248, 249, 250, 0.8);
+}
+
+.table-striped tbody tr:nth-of-type(even) {
+  background: rgba(255, 255, 255, 0.9);
+}
+
+/* Responsive Design */
+@media (max-width: 992px) {
+  .col-6 {
+    flex: 0 0 90%;
+    max-width: 90%;
+  }
+  
+  .col-3 {
+    flex: 0 0 5%;
+    max-width: 5%;
+  }
+}
+
+@media (max-width: 768px) {
+  .container-fluid {
+    padding: 1rem 0;
+  }
+  
+  .col-6 {
+    flex: 0 0 100%;
+    max-width: 100%;
+  }
+  
+  .col-3 {
+    display: none;
+  }
+  
+  .card-body {
+    padding: 1rem;
+  }
+  
+  .card h5 {
+    font-size: 1.2rem;
+    padding: 1rem;
+  }
+  
+  .table thead th,
+  .table tbody td {
+    padding: 0.8rem 0.5rem;
+    font-size: 0.9rem;
+  }
+  
+  .table tbody td:last-child {
+    max-width: 200px;
+  }
+}
+
+/* Loading Animation */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.card {
+  animation: fadeInUp 0.6s ease-out;
+}
+
+.table tbody tr {
+  animation: fadeInUp 0.4s ease-out;
+}
+
+.table tbody tr:nth-child(1) { animation-delay: 0.1s; }
+.table tbody tr:nth-child(2) { animation-delay: 0.2s; }
+.table tbody tr:nth-child(3) { animation-delay: 0.3s; }
+.table tbody tr:nth-child(4) { animation-delay: 0.4s; }
+.table tbody tr:nth-child(5) { animation-delay: 0.5s; }
+
+/* Empty State Styling */
+.table tbody tr:only-child td {
+  text-align: center;
+  padding: 3rem 1rem;
+  color: #6c757d;
+  font-style: italic;
+  font-size: 1.1rem;
+}
+
+/* Skill Name Highlight */
+.card h5 {
+  position: relative;
+}
+
+/* Additional Visual Enhancements */
+.table {
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.table thead th:first-child {
+  border-radius: 15px 0 0 0;
+}
+
+.table thead th:last-child {
+  border-radius: 0 15px 0 0;
+}
+
+.table tbody tr:last-child td:first-child {
+  border-radius: 0 0 0 15px;
+}
+
+.table tbody tr:last-child td:last-child {
+  border-radius: 0 0 15px 0;
+}
+
+/* Scroll Enhancement for Mobile */
+.card-body {
+  overflow-x: auto;
+}
+
+.table {
+  min-width: 600px;
+}
+
+@media (max-width: 768px) {
+  .table {
+    min-width: 500px;
+  }
+}
+
+/* Focus states for accessibility */
+.table tbody tr:focus {
+  outline: 2px solid #667eea;
+  outline-offset: 2px;
+}
+
+/* Print styles */
+@media print {
+  .container-fluid {
+    background: white !important;
+  }
+  
+  .card {
+    box-shadow: none !important;
+    border: 1px solid #ddd !important;
+  }
+  
+  .card h5 {
+    background: #f8f9fa !important;
+    color: #000 !important;
+  }
+}

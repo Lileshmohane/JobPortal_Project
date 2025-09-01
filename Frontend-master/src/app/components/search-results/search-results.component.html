@@ -1,0 +1,149 @@
+<div class="container-fluid mt-4">
+  <div class="row">
+    <!-- Filter Section (Left) -->
+    <div class="col-md-3">
+      <div class="card shadow-sm">
+        <div class="card-header">
+          <h5 class="mb-0">All Filters <span class="badge bg-primary ms-2">Applied ({{ appliedFiltersCount }})</span></h5>
+        </div>
+        <div class="card-body">
+          <!-- Experience Filter -->
+          <div class="filter-section mb-4">
+            <h6 class="filter-title d-flex justify-content-between align-items-center" (click)="toggleFilter('experience')">
+              Experience
+              <i class="fas" [ngClass]="{'fa-chevron-up': filters.experience.expanded, 'fa-chevron-down': !filters.experience.expanded}"></i>
+            </h6>
+            <div *ngIf="filters.experience.expanded" class="filter-content">
+              <!-- Placeholder for Experience Range Slider -->
+              <div class="experience-slider mt-3">
+                <p>0 Yrs to 30 Yrs</p>
+                <!-- A real range slider would go here (e.g., using ngx-slider or similar) -->
+                <!-- Example placeholder: -->
+                <input type="range" class="form-range" min="0" max="30" value="0">
+              </div>
+            </div>
+          </div>
+
+          <!-- Work Mode Filter -->
+           <div class="filter-section mb-4">
+            <h6 class="filter-title d-flex justify-content-between align-items-center" (click)="toggleFilter('workMode')">
+              Work mode
+              <i class="fas" [ngClass]="{'fa-chevron-up': filters.workMode.expanded, 'fa-chevron-down': !filters.workMode.expanded}"></i>
+            </h6>
+            <div *ngIf="filters.workMode.expanded" class="filter-content">
+              <div class="form-check" *ngFor="let mode of workModeOptions">
+                <input class="form-check-input" type="checkbox" [value]="mode.value" [id]="'workMode' + mode.value" [(ngModel)]="mode.selected" (change)="applyFilters()">
+                <label class="form-check-label" [for]="'workMode' + mode.value">
+                  {{ mode.label }} ({{ mode.count }})
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <!-- Department Filter -->
+           <div class="filter-section mb-4">
+            <h6 class="filter-title d-flex justify-content-between align-items-center" (click)="toggleFilter('department')">
+              Department
+              <i class="fas" [ngClass]="{'fa-chevron-up': filters.department.expanded, 'fa-chevron-down': !filters.department.expanded}"></i>
+            </h6>
+            <div *ngIf="filters.department.expanded" class="filter-content">
+              <div class="form-check" *ngFor="let dept of departmentOptions">
+                <input class="form-check-input" type="checkbox" [value]="dept.value" [id]="'dept' + dept.value" [(ngModel)]="dept.selected" (change)="applyFilters()">
+                <label class="form-check-label" [for]="'dept' + dept.value">
+                  {{ dept.label }} ({{ dept.count }})
+                </label>
+              </div>
+               <button *ngIf="departmentOptions.length > 5" class="btn btn-link p-0 mt-2" (click)="viewMoreDepartments()">View More</button>
+            </div>
+          </div>
+
+          <!-- Stipend Filter -->
+           <div class="filter-section mb-4">
+            <h6 class="filter-title d-flex justify-content-between align-items-center" (click)="toggleFilter('stipend')">
+              Stipend
+              <i class="fas" [ngClass]="{'fa-chevron-up': filters.stipend.expanded, 'fa-chevron-down': !filters.stipend.expanded}"></i>
+            </h6>
+            <div *ngIf="filters.stipend.expanded" class="filter-content">
+              <!-- Simple input for minimum stipend -->
+               <div class="mb-3">
+                <label for="minStipend" class="form-label">Minimum Stipend</label>
+                <input type="number" class="form-control" id="minStipend" [(ngModel)]="filters.stipend.min" (input)="applyFilters()" placeholder="e.g., 300000">
+               </div>
+              <!-- You could add max stipend or range slider here -->
+            </div>
+          </div>
+
+          <!-- Education Filter -->
+           <div class="filter-section mb-4">
+            <h6 class="filter-title d-flex justify-content-between align-items-center" (click)="toggleFilter('education')">
+              Education
+              <i class="fas" [ngClass]="{'fa-chevron-up': filters.education.expanded, 'fa-chevron-down': !filters.education.expanded}"></i>
+            </h6>
+            <div *ngIf="filters.education.expanded" class="filter-content">
+              <!-- Input for education level -->
+               <div class="mb-3">
+                <label for="educationLevel" class="form-label">Education Level</label>
+                <input type="text" class="form-control" id="educationLevel" [(ngModel)]="filters.education.level" (input)="applyFilters()" placeholder="e.g., Bachelor's Degree">
+               </div>
+               <!-- You could add checkboxes for common degrees here -->
+            </div>
+          </div>
+
+          <!-- More filters can be added here -->
+
+          <!-- Apply Filters Button (Optional - Can apply automatically on change) -->
+          <!-- <button class="btn btn-primary w-100 mt-3">Apply Filters</button> -->
+        </div>
+      </div>
+    </div>
+
+    <!-- Search Results Section (Right) -->
+    <div class="col-md-9">
+      <h4>Showing {{ filteredResults.length }} Search Results for: {{ skillQuery }} in {{ locationQuery }} ({{ experience }})</h4>
+
+      <!-- Job Result Cards -->
+       <div *ngIf="filteredResults.length > 0; else noResults" class="row row-cols-1 g-3">
+        <div *ngFor="let job of filteredResults" class="col">
+          <div class="card mb-2 shadow-sm job-card">
+            <div class="card-body">
+              <div class="row g-3">
+                <div class="col-md-1 text-center d-flex align-items-center justify-content-center">
+                  <img [src]="job.logo" alt="Company Logo" class="img-fluid company-logo">
+                </div>
+                <div class="col-md-8">
+                  <h5 class="card-title mb-1">{{ job.title }}</h5>
+                  <p class="card-subtitle mb-2 text-muted">{{ job.company }} <span *ngIf="job.rating"><i class="fas fa-star text-warning"></i> {{ job.rating }} ({{ job.reviews }} reviews)</span></p>
+
+                  <div class="job-icons mb-2">
+                     <span><i class="fas fa-briefcase me-1"></i> {{ job.experience }} Yrs</span>
+                     <span *ngIf="job.stipend"><i class="fas fa-rupee-sign me-1"></i> {{ job.stipend }}</span>
+                     <span><i class="fas fa-map-marker-alt me-1"></i> {{ job.location }}</span>
+                  </div>
+
+                   <p class="card-text job-description mb-2">{{ job.description }}</p>
+
+                  <div class="job-skills">
+                     <span *ngFor="let skill of job.skills" class="badge bg-light text-secondary me-1">{{ skill }}</span>
+                  </div>
+                </div>
+                <div class="col-md-3 text-end d-flex flex-column justify-content-between align-items-end">
+                   <small class="text-muted">{{ job.postedAgo }}</small>
+                   <button class="btn btn-outline-primary btn-sm mt-2" (click)="saveJob(job)">
+                     <i class="far fa-bookmark me-1"></i> Save
+                   </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+       <ng-template #noResults>
+         <div class="alert alert-info" role="alert">
+           No results found matching the selected filters.
+         </div>
+       </ng-template>
+
+    </div>
+  </div>
+</div> 

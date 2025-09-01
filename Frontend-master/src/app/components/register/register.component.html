@@ -1,0 +1,95 @@
+<div class="container mt-5">
+  <div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+      <div class="card shadow-sm">
+        <div class="card-header text-center bg-primary text-white">
+          <h4 class="mb-0">Create Your Account</h4>
+        </div>
+        <div class="card-body">
+          <form [formGroup]="registerForm" (ngSubmit)="onSubmit()">
+            <!-- Full Name -->
+            <div class="mb-3">
+              <label for="fullName" class="form-label">Full name<span class="text-danger">*</span></label>
+              <input type="text" class="form-control" id="fullName" formControlName="fullName" placeholder="What is your name?" required>
+              <div *ngIf="isFieldInvalid('fullName')" class="invalid-feedback d-block">
+                Full name is required.
+              </div>
+            </div>
+
+            <!-- Email ID -->
+            <div class="mb-3">
+              <label for="email" class="form-label">Email ID<span class="text-danger">*</span></label>
+              <input type="email" class="form-control" id="email" formControlName="email" placeholder="Tell us your Email ID" required>
+              <div *ngIf="isFieldInvalid('email')" class="invalid-feedback d-block">
+                Valid Email ID is required.
+              </div>
+              <div id="emailHelp" class="form-text">We'll send relevant jobs and updates to this email.</div>
+            </div>
+
+            <!-- Password -->
+            <div class="mb-3">
+              <label for="password" class="form-label">Password<span class="text-danger">*</span></label>
+              <input type="password" class="form-control" id="password" formControlName="password" placeholder="(Minimum 6 characters)" required>
+               <div *ngIf="isFieldInvalid('password')" class="invalid-feedback d-block">
+                Password is required and must be at least 6 characters long.
+              </div>
+              <div id="passwordHelp" class="form-text">This helps your account stay protected.</div>
+            </div>
+
+            <!-- Mobile Number -->
+            <div class="mb-3">
+              <label for="mobile" class="form-label">Mobile number<span class="text-danger">*</span></label>
+              <div class="input-group">
+                <span class="input-group-text">+91</span>
+                <input type="tel" class="form-control" id="mobile" formControlName="mobile" placeholder="Enter your mobile number" required>
+              </div>
+               <div *ngIf="isFieldInvalid('mobile')" class="invalid-feedback d-block">
+                Valid 10-digit mobile number is required.
+              </div>
+              <div id="mobileHelp" class="form-text">Recruiters will contact you on this number.</div>
+            </div>
+
+            <!-- Work Status -->
+            <div class="mb-3">
+              <label class="form-label">Work status<span class="text-danger">*</span></label>
+              <div class="d-flex gap-3 work-status-options">
+                <div class="form-check">
+                  <input class="form-check-input" type="radio" name="workStatus" id="jobSeeker" value="jobSeeker" formControlName="workStatus" checked>
+                  <label class="work-status-label" for="jobSeeker">
+                    <i class="fas fa-briefcase"></i>
+                    <div>Job Seeker</div>
+                  </label>
+                </div>
+                <div class="form-check">
+                  <input class="form-check-input" type="radio" name="workStatus" id="freelancer" value="freelancer" formControlName="workStatus">
+                  <label class="work-status-label" for="freelancer">
+                    <i class="fas fa-user-tie"></i> <!-- Icon for freelancer -->
+                    <div>Freelancer</div>
+                  </label>
+                </div>
+              </div>
+               <div *ngIf="isFieldInvalid('workStatus')" class="invalid-feedback d-block">
+                Work status is required.
+              </div>
+            </div>
+
+            <!-- Submit Button -->
+            <button type="submit" class="btn btn-primary w-100" [disabled]="registerForm.invalid && formSubmitAttempt">Register</button>
+
+            <div class="text-center mt-3">
+              <p>Already have an account? <a routerLink="/login">Login here</a></p>
+            </div>
+
+          </form>
+        </div>
+        <div class="card-footer text-center">
+            <p class="mb-0">Or</p>
+            <button class="btn btn-outline-secondary w-100">
+                <img src="assets/google-logo.png" alt="Google logo" style="height: 18px; margin-right: 8px;">
+                Continue with Google
+            </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

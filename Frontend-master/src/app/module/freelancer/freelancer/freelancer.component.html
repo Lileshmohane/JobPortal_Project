@@ -1,0 +1,137 @@
+<div class="container-fluid mt-3">
+
+  <!-- Main Freelancer Dashboard View -->
+  <div >
+
+    <!-- Welcome Section -->
+    <div class="row mb-4">
+      <div class="col">
+        <h2>Welcome back, {{ freelancerUName }}</h2>
+      </div>
+    </div>
+
+    <div class="row g-4">
+      <!-- Left Column: Profile Card -->
+      <div class="col-lg-4">
+        <div class="card shadow-sm">
+          <div class="card-body text-center">
+            
+            <!-- Placeholder for Profile Picture -->
+            <img src="https://via.placeholder.com/100" alt="Profile Picture" class="rounded-circle mb-3">
+            <h5>{{ freelancerUName }}</h5>
+            <p class="text-muted">Web Development | ...</p>
+            <!-- <div class="progress mb-3">
+              <div class="progress-bar" role="progressbar" [style.width.%]="profileCompletion" aria-valuenow="{{ profileCompletion }}" aria-valuemin="0" aria-valuemax="100">{{ profileCompletion }}%</div>
+            </div> -->
+            <a routerLink="/freelancer/profile/details" class="text-primary">Complete your profile</a>
+          </div>
+          <div class="card-footer bg-white">
+            <h6 (click)="togglePreferences()" style="cursor: pointer;">Preferences <i class="fas" [ngClass]="{'fa-chevron-up': showPreferences, 'fa-chevron-down': !showPreferences}"></i></h6>
+            <div *ngIf="showPreferences">
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                <span>Hours per week</span>
+                <div>{{ hoursPerWeek }} <a href="#" class="ms-2" (click)="editHoursPerWeek()"><i class="fas fa-pencil-alt"></i></a></div>
+              </div>
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                <span>Profile Visibility</span>
+                <div>{{ profileVisibility }} <a href="#" class="ms-2" (click)="editProfileVisibility()"><i class="fas fa-pencil-alt"></i></a></div>
+              </div>
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                <span>Job Preference</span>
+                <div>{{ jobPreference }} <a href="#" class="ms-2" (click)="editJobPreference()"><i class="fas fa-pencil-alt"></i></a></div>
+              </div>
+               <div class="d-flex justify-content-between align-items-center">
+                <span>My Categories</span>
+                <div><a href="#" class="text-primary" (click)="editMyCategories()">{{ myCategories.join(', ') }}</a> <a href="#" class="ms-2" (click)="editMyCategories()"><i class="fas fa-pencil-alt"></i></a></div>
+              </div>
+            </div>
+          </div>
+           <div class="card-footer bg-white">
+            <h6>Connects: 0</h6>
+            <div>
+              <a href="#" class="me-2">View details</a> |
+              <a href="#" class="ms-2">Buy Connects</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column: Upper Cards and Existing Cards -->
+      <div class="col-lg-8">
+        <div class="row g-4 mb-4">
+          <!-- Recommended for You Card -->
+          <div class="col-md-6">
+            <div class="card shadow-sm h-100">
+              <div class="card-body">
+                <h5 class="card-title text-muted">RECOMMENDED FOR YOU</h5>
+                <div class="d-flex align-items-center mb-3">
+                  <i class="fas fa-file-alt fa-2x text-primary me-3"></i>
+                  <div>
+                    <h6 class="mb-0">Post a project brief</h6>
+                    <p class="text-muted mb-0">Get tailored offers for your needs.</p>
+                  </div>
+                </div>
+                <button class="btn btn-outline-primary">Get started</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Profile Progress Card -->
+          <div class="col-md-6">
+            <div class="card shadow-sm h-100">
+              <div class="card-body">
+                 <h5 class="card-title text-muted">PROFILE PROGRESS</h5>
+                <div class="d-flex align-items-center mb-3">
+                  <i class="fas fa-suitcase fa-2x text-success me-3"></i>
+                  <div>
+                    <h6 class="mb-0">what to your needs</h6>
+                    <p class="text-muted mb-0">Complete your profile.</p>
+                  </div>
+                </div>
+                <button class="btn btn-outline-success">Add your info</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Existing Bookmark and Skills Cards (Adjusted Layout) -->
+        <div class="row g-4">
+          <div class="col-md-6">
+            <div class="card shadow border-5 rounded-3 text-center h-100">
+                <div class="card-body">
+                    <h5 class="card-title">Bookmark Jobs</h5>
+                    <p class="card-text">Manage your Bookmarked Jobs</p>
+                    <button class="btn btn-success" routerLink="/freelancer/bmark/job">Explore Bookmarks</button>
+                </div>
+            </div>
+        </div>
+          <div class="col-md-6">
+             <div class="card shadow border-5 rounded-3 col text-center h-100">
+                <div class="card-body">
+                    <h5 class="card-title">Skills</h5>
+                    <p class="card-text">Manage your Skills</p>
+                    <button class="btn btn-primary" routerLink="/freelancer/skills">Explore Skills</button>
+                </div>
+            </div>
+        </div>
+    </div>
+        </div>
+    </div>
+
+    <!-- Log Out Button -->
+      <div class="row mt-4 text-center">
+          <div class="col">
+              <button class="btn btn-danger" (click)="logOut()">Log Out</button>
+          </div>
+      </div>
+
+  </div>
+
+  <!-- Detailed Freelancer Profile View -->
+  <!-- <div *ngIf="showProfileDetails">
+    <button class="btn btn-secondary mb-3" (click)="hideProfileDetails()"><i class="fas fa-arrow-left me-2"></i> Back to Dashboard</button>
+    <app-freelancer-profile-details></app-freelancer-profile-details>
+  </div> -->
+
+    <router-outlet></router-outlet>
+</div>

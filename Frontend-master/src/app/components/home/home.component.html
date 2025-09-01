@@ -1,0 +1,817 @@
+<div class="home-container">
+  <div class="hero-section">
+    <div class="container text-center">
+      <h1 class="hero-title">Find your dream job now</h1>
+      <p class="hero-subtitle">{{ '5 lakh+ jobs for you to explore' }}</p>
+
+      <div class="search-bar-container">
+        <div class="row g-2">
+          <div class="col-md">
+            <input type="text" class="form-control form-control-lg" placeholder="Enter skills / designations / companies" (input)="onSkillInput($event)" [(ngModel)]="skillQuery">
+            <div *ngIf="skillSuggestions && skillSuggestions.length > 0" class="suggestion-list">
+              <div *ngFor="let suggestion of skillSuggestions" (click)="selectSuggestion('skill', suggestion)" class="suggestion-item">{{ suggestion }}</div>
+            </div>
+          </div>
+          <div class="col-md-auto">
+            <select class="form-select form-select-lg" [(ngModel)]="experience">
+              <option selected>Select experience</option>
+              <option value="0-1 years">0-1 years</option>
+              <option value="1-3 years">1-3 years</option>
+              <option value="3-5 years">3-5 years</option>
+               <option value="5+ years">5+ years</option>
+            </select>
+          </div>
+           <div class="col-md">
+            <input type="text" class="form-control form-control-lg" placeholder="Enter location" (input)="onLocationInput($event)" [(ngModel)]="locationQuery">
+             <div *ngIf="locationSuggestions && locationSuggestions.length > 0" class="suggestion-list">
+              <div *ngFor="let suggestion of locationSuggestions" (click)="selectSuggestion('location', suggestion)" class="suggestion-item">{{ suggestion }}</div>
+            </div>
+          </div>
+          <div class="col-md-auto">
+            <button class="btn btn-primary btn-lg" (click)="searchJobs()">Search</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Trending Job Categories Section -->
+  <div class="trending-categories-section">
+    <div class="container">
+      <h3 class=" ">Trending on Kodvix</h3>
+      <div class="category-slider">
+        <div class="category-track">
+          <!-- Job Category Items -->
+          <div class="category-item">
+            <i class="fas fa-globe"></i>
+            <span>Remote</span>
+          </div>
+           <div class="category-item">
+            <i class="fas fa-laptop-code"></i>
+            <span>Engineering</span>
+          </div>
+           <div class="category-item">
+            <i class="fas fa-bullhorn"></i>
+            <span>Marketing</span>
+          </div>
+           <div class="category-item">
+            <i class="fas fa-cogs"></i>
+            <span>DevOps</span>
+          </div>
+           <div class="category-item">
+            <i class="fas fa-chart-line"></i>
+            <span>Data Science</span>
+          </div>
+           <div class="category-item">
+            <i class="fas fa-headset"></i>
+            <span>Customer Service</span>
+          </div>
+          <!-- Duplicate items for infinite slide -->
+           <div class="category-item">
+            <i class="fas fa-globe"></i>
+            <span>Remote</span>
+          </div>
+           <div class="category-item">
+            <i class="fas fa-laptop-code"></i>
+            <span>Engineering</span>
+          </div>
+           <div class="category-item">
+            <i class="fas fa-bullhorn"></i>
+            <span>Marketing</span>
+          </div>
+           <div class="category-item">
+            <i class="fas fa-cogs"></i>
+            <span>DevOps</span>
+          </div>
+           <div class="category-item">
+            <i class="fas fa-chart-line"></i>
+            <span>Data Science</span>
+          </div>
+           <div class="category-item">
+            <i class="fas fa-headset"></i>
+            <span>Customer Service</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Jobs by Role Section -->
+  <div class="jobs-by-role-section">
+    <div class="container">
+      <h3 class="">Jobs by Role</h3>
+      <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 g-4">
+        <!-- Job Role Item - Full Stack -->
+        <div class="col">
+          <div class="role-item card">
+            <div class="card-body text-center">
+              <i class="fas fa-code"></i>
+              <h6 class="card-title">Full Stack Developer</h6>
+            </div>
+          </div>
+        </div>
+        <!-- Job Role Item - DevOps -->
+        <div class="col">
+          <div class="role-item card">
+            <div class="card-body text-center">
+              <i class="fas fa-cloud"></i>
+              <h6 class="card-title">DevOps Engineer</h6>
+            </div>
+          </div>
+        </div>
+        <!-- Job Role Item - Frontend -->
+        <div class="col">
+          <div class="role-item card">
+            <div class="card-body text-center">
+              <i class="fas fa-laptop"></i>
+              <h6 class="card-title">Frontend Developer</h6>
+            </div>
+          </div>
+        </div>
+        <!-- Job Role Item - Backend -->
+        <div class="col">
+          <div class="role-item card">
+            <div class="card-body text-center">
+              <i class="fas fa-server"></i>
+              <h6 class="card-title">Backend Developer</h6>
+            </div>
+          </div>
+        </div>
+        <!-- Job Role Item - Mobile Developer -->
+        <div class="col">
+          <div class="role-item card">
+            <div class="card-body text-center">
+              <i class="fas fa-mobile-alt"></i>
+              <h6 class="card-title">Mobile Developer</h6>
+            </div>
+          </div>
+        </div>
+         <!-- Job Role Item - QA Engineer -->
+        <div class="col">
+          <div class="role-item card">
+            <div class="card-body text-center">
+              <i class="fas fa-check-circle"></i>
+              <h6 class="card-title">QA Engineer</h6>
+            </div>
+          </div>
+        </div>
+         <!-- Job Role Item - Data Scientist -->
+        <div class="col">
+          <div class="role-item card">
+            <div class="card-body text-center">
+              <i class="fas fa-database"></i>
+              <h6 class="card-title">Data Scientist</h6>
+            </div>
+          </div>
+        </div>
+         <!-- Job Role Item - UI/UX Designer -->
+        <div class="col">
+          <div class="role-item card">
+            <div class="card-body text-center">
+              <i class="fas fa-palette"></i>
+              <h6 class="card-title">UI/UX Designer</h6>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+
+
+<!--         
+  <div class="text-center mb-5">
+    <h4 class="section-title">Testimonials</h4>
+    <div id="carouselTestimonials" class="carousel slide carousel-dark" data-bs-touch="false" data-bs-interval="false">
+      <div class="carousel-inner testimonials-carousel">
+        <div class="carousel-item active">
+          <div class="testimonial-card card">
+            <div class="row g-0">
+              <div class="col-md-4">
+                <img src="https://st2.depositphotos.com/4111759/12123/v/600/depositphotos_121233300-stock-illustration-female-default-avatar-gray-profile.jpg" class="img-fluid rounded-start" alt="Jean Doe">
+              </div>
+              <div class="col-md-8">
+                <div class="card-body">
+                  <h5 class="card-title">Jean Doe</h5>
+                  <p class="card-text">Mock Testimonial 1</p>
+                  <p class="card-text"><small class="text-muted">Batch of 2018</small></p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="carousel-item">
+          <div class="testimonial-card card">
+            <div class="row g-0">
+              <div class="col-md-4">
+                <img src="https://prospectdirect.com/wpstagemct/wp-content/uploads/2017/05/generic-profile-photo-3.jpg" class="img-fluid rounded-start" alt="Sam Smith">
+              </div>
+              <div class="col-md-8">
+                <div class="card-body">
+                  <h5 class="card-title">Sam Smith</h5>
+                  <p class="card-text">Mock Testimonial 2</p>
+                  <p class="card-text"><small class="text-muted">Batch of 2019</small></p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="carousel-item">
+          <div class="testimonial-card card">
+            <div class="row g-0">
+              <div class="col-md-4">
+                <img src="https://st2.depositphotos.com/4111759/12123/v/600/depositphotos_121233300-stock-illustration-female-default-avatar-gray-profile.jpg" class="img-fluid rounded-start" alt="Angelina Joseph">
+              </div>
+              <div class="col-md-8">
+                <div class="card-body">
+                  <h5 class="card-title">Angelina Joseph</h5>
+                  <p class="card-text">Mock Testimonial 3</p>
+                  <p class="card-text"><small class="text-muted">Batch of 2020</small></p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <button class="carousel-control-prev" type="button" data-bs-target="#carouselTestimonials" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon"></span>
+      </button>
+      <button class="carousel-control-next" type="button" data-bs-target="#carouselTestimonials" data-bs-slide="next">
+        <span class="carousel-control-next-icon"></span>
+      </button>
+    </div>
+  </div>
+</div> -->
+ 
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Attractive Carousel Sections</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: rgb(255, 255, 255);
+            min-height: 100vh;
+        }
+
+        .home-container {
+            padding: 4rem 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .home-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="25" cy="25" r="1" fill="rgba(255,255,255,0.1)"/><circle cx="75" cy="75" r="1" fill="rgba(255,255,255,0.05)"/><circle cx="50" cy="10" r="0.5" fill="rgba(255,255,255,0.1)"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
+            pointer-events: none;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            background: linear-gradient(45deg, #fff, #e3f2fd);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 3rem;
+            position: relative;
+            text-align: center;
+            animation: titleGlow 3s ease-in-out infinite alternate;
+        }
+
+        @keyframes titleGlow {
+            0% { text-shadow: 0 0 20px rgba(255,255,255,0.3); }
+            100% { text-shadow: 0 0 30px rgba(255,255,255,0.6), 0 0 40px rgba(255,255,255,0.3); }
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, #ff6b6b, #4ecdc4, #45b7d1);
+            margin: 1rem auto;
+            border-radius: 2px;
+            animation: shimmer 2s ease-in-out infinite;
+        }
+
+        @keyframes shimmer {
+            0%, 100% { opacity: 1; transform: scaleX(1); }
+            50% { opacity: 0.8; transform: scaleX(1.1); }
+        }
+
+        /* Top Recruiters Styles */
+        .recruiter-section {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            padding: 3rem 2rem;
+            margin-bottom: 4rem;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+
+        .recruiter-slider {
+            width: 100%;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .recruiter-track {
+            display: flex;
+            width: calc(200px * 6); /* 6 logos including duplicates */
+            animation: slide 12s linear infinite;
+            gap: 60px;
+        }
+        @keyframes slide {
+    0% {
+        transform: translateX(0%);
+    }
+    100% {
+        transform: translateX(-50%);
+    }
+}
+
+        .recruiter-img {
+            width: 150px;
+            height: 150px;
+            object-fit: contain;
+            background: linear-gradient(135deg, #ffffff, #f8f9fa);
+            border-radius: 20px;
+            padding: 1.5rem;
+            margin: 0 25px;
+            flex-shrink: 0;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            border: 3px solid transparent;
+            background-clip: padding-box;
+            position: relative;
+            margin-left:30px
+        }
+
+        .recruiter-img::before {
+            content: '';
+            position: absolute;
+            top: -3px;
+            left: -3px;
+            right: -3px;
+            bottom: -3px;
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4, #45b7d1, #96ceb4);
+            border-radius: 23px;
+            z-index: -1;
+            animation: borderRotate 3s linear infinite;
+        }
+
+        @keyframes borderRotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @keyframes slide {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(calc(-200px * 3)); }
+        }
+
+        .recruiter-img:hover {
+            transform: scale(1.1) rotate(5deg);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .recruiter-track:hover {
+            animation-play-state: paused;
+        }
+
+        /* Testimonials Styles */
+        .testimonials-section {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(25px);
+            border-radius: 25px;
+            padding: 4rem 2rem;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .testimonials-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: conic-gradient(from 0deg, transparent, rgba(255,255,255,0.1), transparent);
+            animation: rotate 20s linear infinite;
+            z-index: 0;
+        }
+
+        @keyframes rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .testimonials-section > * {
+            position: relative;
+            z-index: 1;
+        }
+
+        .testimonial-card {
+            max-width: 750px;
+            margin: 0 auto;
+            border: none;
+            background: linear-gradient(135deg, rgba(255,255,255,0.95), rgba(255,255,255,0.85));
+            backdrop-filter: blur(15px);
+            border-radius: 20px;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .testimonial-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.2);
+        }
+
+        .testimonial-card .card-body {
+            padding: 2.5rem;
+            position: relative;
+        }
+
+        .testimonial-card .card-body::before {
+            content: '"';
+            position: absolute;
+            top: 1rem;
+            left: 1.5rem;
+            font-size: 4rem;
+            color: #4ecdc4;
+            opacity: 0.3;
+            font-family: serif;
+        }
+
+        .testimonial-card img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+
+        .testimonial-card:hover img {
+            transform: scale(1.1);
+        }
+
+        .testimonial-card .card-title {
+            font-size: 1.4rem;
+            font-weight: 600;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1rem;
+            position: relative;
+        }
+
+        .testimonial-card .card-text {
+            color: #4a5568;
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+            font-style: italic;
+            position: relative;
+            z-index: 1;
+        }
+
+        .testimonial-card .text-muted {
+            font-size: 0.9rem;
+            color: #718096 !important;
+            font-style: normal;
+            font-weight: 500;
+        }
+
+        /* Enhanced Carousel Controls */
+        .carousel-control-prev,
+        .carousel-control-next {
+            width: 6%;
+            color: #ffffff;
+            opacity: 0.8;
+            transition: all 0.3s ease;
+        }
+
+        .carousel-control-prev:hover,
+        .carousel-control-next:hover {
+            opacity: 1;
+            transform: scale(1.1);
+        }
+
+        .carousel-control-prev-icon,
+        .carousel-control-next-icon {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            border-radius: 50%;
+            width: 3rem;
+            height: 3rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+        }
+
+        .carousel-control-prev-icon:hover,
+        .carousel-control-next-icon:hover {
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.3);
+            transform: scale(1.1);
+        }
+
+        /* Rating Stars */
+        .rating {
+            color: #ffd700;
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            animation: sparkle 2s ease-in-out infinite;
+        }
+
+        @keyframes sparkle {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .recruiter-img {
+                width: 120px;
+                height: 120px;
+                margin: 0 15px;
+            }
+
+            .recruiter-track {
+                width: calc(150px * 6);
+            }
+
+            @keyframes slide {
+                0% { transform: translateX(0); }
+                100% { transform: translateX(calc(-150px * 3)); }
+            }
+
+            .testimonial-card .row {
+                flex-direction: column;
+            }
+
+            .testimonial-card img {
+                height: 200px;
+            }
+
+            .testimonial-card .card-body {
+                padding: 2rem;
+            }
+
+            .recruiter-section,
+            .testimonials-section {
+                padding: 2rem 1rem;
+                margin-bottom: 2rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .section-title {
+                font-size: 1.6rem;
+            }
+
+            .recruiter-img {
+                width: 100px;
+                height: 100px;
+                padding: 1rem;
+                margin: 0 10px;
+            }
+
+            .recruiter-track {
+                width: calc(120px * 6);
+            }
+
+            @keyframes slide {
+                0% { transform: translateX(0); }
+                100% { transform: translateX(calc(-120px * 3)); }
+            }
+
+            .testimonial-card .card-body {
+                padding: 1.5rem;
+            }
+
+            .testimonial-card .card-title {
+                font-size: 1.2rem;
+            }
+
+            .carousel-control-prev,
+            .carousel-control-next {
+                width: 10%;
+            }
+
+            .carousel-control-prev-icon,
+            .carousel-control-next-icon {
+                width: 2.5rem;
+                height: 2.5rem;
+            }
+        }
+
+        /* Floating Elements */
+        .floating-shapes {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: 0;
+        }
+
+        .shape {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .shape:nth-child(1) {
+            width: 60px;
+            height: 60px;
+            top: 10%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+
+        .shape:nth-child(2) {
+            width: 40px;
+            height: 40px;
+            top: 70%;
+            right: 15%;
+            animation-delay: 2s;
+        }
+
+        .shape:nth-child(3) {
+            width: 80px;
+            height: 80px;
+            bottom: 20%;
+            left: 20%;
+            animation-delay: 4s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(180deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container-fluid home-container">
+        <div class="floating-shapes">
+            <div class="shape"></div>
+            <div class="shape"></div>
+            <div class="shape"></div>
+        </div>
+
+        <!-- Top Recruiters -->
+        <div class="row mb-5 justify-content-center">
+            <div class="col-12">
+                <div class="recruiter-section">
+                    <h3 class="">
+                        <i class="fas fa-building me-3"></i>Our Top Recruiters
+                    </h3>
+                    <div class="recruiter-slider">
+                        <div class="recruiter-track">
+                            <img src="https://logodix.com/logo/1285438.jpg" class="recruiter-img" alt="Top Recruiter Company 1">
+                            <img src="https://image.freepik.com/free-vector/generic-cube-logo_9569-169.jpg" class="recruiter-img" alt="Top Recruiter Company 2">
+                            <img src="https://www.logodesign.net/logo/leaf-with-letter-g-4954ld.png" class="recruiter-img" alt="Top Recruiter Company 3">
+                            <!-- Duplicate logos for seamless loop -->
+                            <img src="https://logodix.com/logo/1285438.jpg" class="recruiter-img" alt="Top Recruiter Company 1">
+                            <img src="https://image.freepik.com/free-vector/generic-cube-logo_9569-169.jpg" class="recruiter-img" alt="Top Recruiter Company 2">
+                            <img src="https://www.logodesign.net/logo/leaf-with-letter-g-4954ld.png" class="recruiter-img" alt="Top Recruiter Company 3">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Testimonials -->
+        <div class="testimonials-section">
+            <div class="container">
+                <div class="text-center mb-4">
+                    <h3 class=" ">
+                        <i class="fas fa-quote-left me-2"></i>What Our Alumni Say
+                    </h3>
+                    <div id="carouselTestimonials" class="carousel slide" data-bs-touch="true" data-bs-interval="5000">
+                        <div class="carousel-inner testimonials-carousel">
+                            <!-- Testimonial 1 -->
+                            <div class="carousel-item active">
+                                <div class="testimonial-card card">
+                                    <div class="row g-0">
+                                        <div class="col-3 text-center">
+                                            <img src="https://st2.depositphotos.com/4111759/12123/v/600/depositphotos_121233300-stock-illustration-female-default-avatar-gray-profile.jpg" class="img-fluid" alt="Jean Doe Profile">
+                                        </div>
+                                        <div class="col-9">
+                                            <div class="card-body">
+                                                <div class="rating">
+                                                    <i class="fas fa-star"></i>
+                                                    <i class="fas fa-star"></i>
+                                                    <i class="fas fa-star"></i>
+                                                    <i class="fas fa-star"></i>
+                                                    <i class="fas fa-star"></i>
+                                                </div>
+                                                <h5 class="card-title">Jean Doe</h5>
+                                                <p class="card-text">The placement program exceeded my expectations completely! The career guidance and industry connections helped me land my dream job.</p>
+                                                <p class="card-text">
+                                                    <small class="text-muted">
+                                                        <i class="fas fa-graduation-cap me-1"></i>Batch of 2018 • 
+                                                        <i class="fas fa-briefcase me-1"></i>Software Engineer
+                                                    </small>
+                                                </p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Testimonial 2 -->
+                            <div class="carousel-item">
+                                <div class="testimonial-card card">
+                                    <div class="row g-0">
+                                        <div class="col-3 text-center">
+                                            <img src="https://prospectdirect.com/wpstagemct/wp-content/uploads/2017/05/generic-profile-photo-3.jpg" class="img-fluid" alt="Sam Smith Profile">
+                                        </div>
+                                        <div class="col-9">
+                                            <div class="card-body">
+                                                <div class="rating">
+                                                    <i class="fas fa-star"></i>
+                                                    <i class="fas fa-star"></i>
+                                                    <i class="fas fa-star"></i>
+                                                    <i class="fas fa-star"></i>
+                                                    <i class="fas fa-star"></i>
+                                                </div>
+                                                <h5 class="card-title">Sam Smith</h5>
+                                                <p class="card-text">The comprehensive training and mock interviews prepared me exceptionally well for the corporate world.</p>
+                                                <p class="card-text">
+                                                    <small class="text-muted">
+                                                        <i class="fas fa-graduation-cap me-1"></i>Batch of 2019 • 
+                                                        <i class="fas fa-briefcase me-1"></i>Data Analyst
+                                                    </small>
+                                                </p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Testimonial 3 -->
+                            <div class="carousel-item">
+                                <div class="testimonial-card card">
+                                    <div class="row g-0">
+                                        <div class="col-3 text-center">
+                                            <img src="https://st2.depositphotos.com/4111759/12123/v/600/depositphotos_121233300-stock-illustration-female-default-avatar-gray-profile.jpg" class="img-fluid" alt="Angelina Joseph Profile">
+                                        </div>
+                                        <div class="col-9">
+                                            <div class="card-body">
+                                                <div class="rating">
+                                                    <i class="fas fa-star"></i>
+                                                    <i class="fas fa-star"></i>
+                                                    <i class="fas fa-star"></i>
+                                                    <i class="fas fa-star"></i>
+                                                    <i class="fas fa-star"></i>
+                                                </div>
+                                                <h5 class="card-title">Angelina Joseph</h5>
+                                                <p class="card-text">From resume building to interview preparation, every single aspect was covered thoroughly and professionally.</p>
+                                                <p class="card-text">
+                                                    <small class="text-muted">
+                                                        <i class="fas fa-graduation-cap me-1"></i>Batch of 2020 • 
+                                                        <i class="fas fa-briefcase me-1"></i>Marketing Manager
+                                                    </small>
+                                                </p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="carousel-controls">
+                            <button class="btn btn-primary prev-btn" type="button" data-bs-target="#carouselTestimonials" data-bs-slide="prev">
+                                <i class="fas fa-chevron-left"></i>
+                            </button>
+                            <button class="btn btn-primary next-btn" type="button" data-bs-target="#carouselTestimonials" data-bs-slide="next">
+                                <i class="fas fa-chevron-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+</body>

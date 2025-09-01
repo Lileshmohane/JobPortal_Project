@@ -1,0 +1,638 @@
+/* Global Styles */
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  line-height: 1.6;
+  color: #333;
+  background-color: #e0f7fa; /* Simple light blue background for the page */
+}
+
+/* Navbar Styling */
+.navbar {
+    background: #161f83;
+ /* Simple blue color for the header */
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+  min-height: 70px;
+}
+
+.navbar-brand {
+  font-size: 1.8rem;
+  margin: 8px;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+  transition: transform 0.3s ease;
+}
+
+.navbar-brand:hover {
+  transform: scale(1.1);
+}
+
+.navbar-brand img {
+  max-width: 120px;
+  height: auto;
+  filter: brightness(1.1) contrast(1.1);
+}
+
+.navbar-toggler {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  padding: 8px 12px;
+  transition: all 0.3s ease;
+  border: 0;
+  margin-right: 10px;
+}
+
+.navbar-toggler:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.navbar-toggler-icon {
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%28255, 255, 255, 0.9%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e") !important;
+  width: 1.5em;
+  height: 1.5em;
+}
+
+.nav-link {
+  color: white;
+  font-weight: 500;
+  border-radius: 25px;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+}
+
+.nav-link i {
+  font-size: 1.2rem;
+}
+
+.nav-link.active {
+  background: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(5px);
+}
+
+.nav-link:hover {
+  background: rgba(255, 255, 255, 0.2);
+  transform: translateY(-2px);
+}
+
+.nav-link.login-btn {
+  font-weight: 600;
+  border: 2px solid transparent;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(26, 115, 232, 0.3);
+  background: linear-gradient(135deg, #1a73e8 0%, #34a853 100%);
+  color: white;
+  border-radius: 25px;
+  padding: 8px 25px;
+  position: relative;
+  overflow: hidden;
+}
+
+.nav-link.login-btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: left 0.5s ease;
+}
+
+.nav-link.login-btn:hover::before {
+  left: 100%;
+}
+
+.nav-link.login-btn:hover {
+  transform: translateY(-2px) scale(1.05);
+  box-shadow: 0 6px 20px rgba(26, 115, 232, 0.4);
+  color: white;
+  background: linear-gradient(135deg, #1557b0 0%, #2d9247 100%);
+}
+
+.nav-link.logout-btn {
+  font-weight: 600;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(234, 67, 53, 0.3);
+  background: linear-gradient(135deg, #ff6b6b 0%, #ff8e53 100%);
+  color: white;
+  border-radius: 25px;
+  padding: 8px 25px;
+  position: relative;
+  overflow: hidden;
+}
+
+.nav-link.logout-btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: left 0.5s ease;
+}
+
+.nav-link.logout-btn:hover::before {
+  left: 100%;
+}
+
+.nav-link.logout-btn:hover {
+  transform: translateY(-2px) scale(1.05);
+  box-shadow: 0 6px 20px rgba(255, 107, 107, 0.4);
+  color: white;
+  background: linear-gradient(135deg, #ff5252 0%, #ff7b3d 100%);
+}
+
+/* Add signup button styles */
+.nav-link.signup-btn {
+  font-weight: 600;
+  border: 2px solid transparent;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(72, 187, 120, 0.3);
+  background: linear-gradient(135deg, #ea4335 0%, #fbbc05 100%);
+  color: white;
+  border-radius: 25px;
+  padding: 8px 25px;
+  position: relative;
+  overflow: hidden;
+  margin-left: 10px;
+}
+
+.nav-link.signup-btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: left 0.5s ease;
+}
+
+.nav-link.signup-btn:hover::before {
+  left: 100%;
+}
+
+.nav-link.signup-btn:hover {
+  transform: translateY(-2px) scale(1.05);
+  box-shadow: 0 6px 20px rgba(234, 67, 53, 0.4);
+  color: white;
+  background: linear-gradient(135deg, #d33426 0%, #e0a800 100%);
+}
+
+/* New Register Button Styles */
+.nav-link.register-btn {
+  font-weight: 600;
+  border: 2px solid transparent;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(52, 168, 83, 0.3); /* Green shadow */
+  background: linear-gradient(135deg, #34a853 0%, #fbbc05 100%); /* Green to Yellow gradient */
+  color: white;
+  border-radius: 25px;
+  padding: 8px 25px;
+  position: relative;
+  overflow: hidden;
+  margin-left: 10px; /* Add space between Login and Register */
+}
+
+.nav-link.register-btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: left 0.5s ease;
+}
+
+.nav-link.register-btn:hover::before {
+  left: 100%;
+}
+
+.nav-link.register-btn:hover {
+  transform: translateY(-2px) scale(1.05);
+  box-shadow: 0 6px 20px rgba(52, 168, 83, 0.4); /* Darker green shadow on hover */
+  color: white;
+  background: linear-gradient(135deg, #2d8b4c 0%, #e0a800 100%); /* Darker gradient on hover */
+}
+
+/* Main Content */
+.main-content {
+  padding-top: 90px;
+  min-height: calc(100vh - 70px - 200px); /* Adjusted min-height based on smaller footer */
+}
+
+/* Footer Styles */
+.footer {
+    background: #161f83;
+  color: white;
+  position: relative;
+  overflow: hidden;
+  min-height: 200px;
+  padding: 10px 0;
+}
+
+.footer-content {
+  padding: 0 5px;
+}
+
+.footer-section-title {
+  color: #ffc107;
+  font-weight: 600;
+  margin-bottom: 15px;
+  font-size: 1.1rem;
+  position: relative;
+}
+
+.footer-section-title::after {
+  content: none; /* Remove the fancy line */
+}
+
+.footer-section-title.connect::after {
+  content: none; /* Remove the fancy line */
+}
+
+.footer-link {
+  color: #e3f2fd;
+  text-decoration: none;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  position: relative;
+  display: inline-block;
+  padding: 5px 10px;
+  border-radius: 15px;
+  margin-bottom: 5px;
+}
+
+.footer-link:hover {
+  color: #ffc107;
+  transform: translateX(5px);
+  background: rgba(255, 193, 7, 0.1);
+}
+.first-footer{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.social-links {
+  display: flex;
+  gap: 10px;
+  margin-top: 15px;
+  justify-content: flex-end; /* Align social links to the end in the right column */
+  align-items: center;
+}
+
+.social-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+  color: white;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  font-size: 1rem;
+}
+
+.social-link.facebook {
+  background: linear-gradient(45deg, #1877f2, #42a5f5);
+  box-shadow: 0 4px 15px rgba(24, 119, 242, 0.3);
+}
+
+.social-link.twitter {
+  background: linear-gradient(45deg, #1da1f2, #64b5f6);
+  box-shadow: 0 4px 15px rgba(29, 161, 242, 0.3);
+}
+
+.social-link.linkedin {
+  background: linear-gradient(45deg, #0077b5, #4fc3f7);
+  box-shadow: 0 4px 15px rgba(0, 119, 181, 0.3);
+}
+
+.social-link:hover {
+  transform: translateY(-3px) rotate(5deg);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+}
+
+.contact-info {
+  margin-top: 20px; /* Add some top margin to separate from nav links */
+}
+
+.contact-info p {
+  margin-bottom: 0; /* Remove bottom margin for paragraphs in a row */
+  color: #e3f2fd;
+  font-size: 0.9rem;
+}
+
+.contact-info p:last-child {
+  margin-bottom: 0; /* Remove bottom margin for the last paragraph */
+}
+
+.contact-info i {
+  color: #ffc107;
+  margin-right: 10px;
+}
+
+.footer-divider {
+  border: none;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+  margin: 0px 0 10px 0;
+}
+
+.copyright-text {
+  font-weight: 600;
+  font-size: 1rem;
+  background: linear-gradient(45deg, #ffc107, #28a745, #007bff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-weight: bold;
+  margin: 0;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+/* Responsive Footer */
+@media (max-width: 768px) {
+  .footer {
+    padding: 20px 0;
+  }
+
+  .footer-section-title {
+    margin-top: 15px; /* Adjust margin for smaller screens */
+    text-align: center; /* Center titles on mobile */
+  }
+
+  .social-links {
+    justify-content: center; /* Center social links on mobile */
+  }
+
+  .contact-info {
+    text-align: center; /* Center contact info on mobile */
+    margin-top: 15px; /* Add some top margin back for mobile stacking */
+  }
+
+  .contact-info p {
+    font-size: 0.85rem;
+  }
+
+   .footer-nav-links {
+     margin-top: 15px; /* Add some top margin for mobile stacking */
+     text-align: center; /* Center nav links on mobile */
+     flex-direction: column; /* Stack nav links vertically on mobile */
+   }
+
+   .footer-nav-links li {
+     display: block; /* Display nav links as blocks on mobile */
+     margin: 5px 0; /* Add vertical spacing between stacked links */
+  }
+}
+
+/* Animations */
+@keyframes gradient-shift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1; /* Light scrollbar track */
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(45deg, #007bff, #28a745);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(45deg, #0056b3, #1e7e34);
+}
+
+/* Global html smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Custom Footer Layout Styles */
+.footer-row {
+  display: flex;
+  flex-wrap: wrap; /* Allow columns to wrap on smaller screens */
+  margin: 0 -15px; /* Counteract padding in columns */
+  align-items: center; /* Align columns vertically to the top */
+  justify-content: center;
+}
+.column{
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+.footer-col-navigate-contact,
+.footer-col-social {
+  padding: 0 15px; /* Add padding similar to Bootstrap columns */
+  width: 100%; /* Default to full width on small screens */
+}
+
+/* Medium devices (desktops, 768px and up) */
+@media (min-width: 768px) {
+  .footer-col-navigate-contact {
+    flex: 0 0 auto; /* Prevent shrinking */
+    width: 66.66666667%; /* Equivalent to col-md-8 */
+  }
+  .footer-col-social {
+    flex: 0 0 auto; /* Prevent shrinking */
+    width: 33.33333333%; /* Equivalent to col-md-4 */
+  }
+
+  /* Remove align-items-start from row if it was used */
+  .footer-row.align-items-start {
+    align-items: initial; /* Or remove this rule if no longer needed */
+  }
+
+  /* Align columns vertically to the top - ensure this is handled by the columns themselves */
+  .footer-row > div {
+    align-self: flex-start; /* Ensure columns align to the top */
+  }
+}
+
+/* Navigate links in a row */
+.footer-nav-links {
+  display: flex;
+  flex-direction: column; /* Stack on mobile */
+  padding: 0;
+  margin: 0;
+  list-style: none;
+  align-items: center; /* Center on mobile */
+}
+
+.footer-nav-links li {
+  margin-bottom: 5px; /* Spacing when stacked */
+}
+
+/* Medium devices (desktops, 768px and up) */
+@media (min-width: 768px) {
+  .footer-nav-links {
+    flex-direction: row; /* Row on medium and up */
+    justify-content: flex-start; /* Align to start */
+    align-items: center; /* Align to center vertically */
+    gap: 15px; /* Add gap between row items */
+  }
+  .footer-nav-links li {
+     margin-bottom: 0; /* Remove bottom margin in row */
+   }
+}
+
+/* Contact info content in a row */
+.contact-info-row {
+  display: flex;
+  flex-direction: column; /* Stack on mobile */
+  align-items: center; /* Center on mobile */
+  gap: 10px; /* Spacing between items */
+}
+
+/* Medium devices (desktops, 768px and up) */
+@media (min-width: 768px) {
+  .contact-info-row {
+    flex-direction: row; /* Row on medium and up */
+    justify-content: center; /* Center horizontally */
+    align-items: center; /* Align to center vertically */
+  }
+}
+
+/* Text alignment */
+.text-center {
+  text-align: center;
+}
+
+@media (min-width: 768px) {
+  .text-md-start {
+    text-align: left;
+  }
+  .text-md-end {
+    text-align: right;
+  }
+}
+
+/* Spacing adjustments (replacing Bootstrap spacing utilities) */
+.mb-0 { margin-bottom: 0 !important; }
+.mb-1 { margin-bottom: 0.25rem !important; }
+.mb-3 { margin-bottom: 1rem !important; }
+.mb-4 { margin-bottom: 1.5rem !important; }
+.mt-3 { margin-top: 1rem !important; }
+.mt-4 { margin-top: 1.5rem !important; }
+@media (min-width: 768px) {
+   .mt-md-0 { margin-top: 0 !important; }
+}
+
+/* Connect With Us social links alignment */
+.footer-col-social .social-links {
+  display: flex; /* Ensure flex display for alignment */
+  gap: 10px; /* Add gap */
+  justify-content: center; /* Center on mobile */
+}
+
+@media (min-width: 768px) {
+  .footer-col-social .social-links {
+    justify-content: flex-end; /* Align to end on medium and up */
+  }
+}
+
+/* Remove Bootstrap list-unstyled default styling */
+.list-unstyled {
+  padding-left: 0;
+  list-style: none;
+}
+
+/* --- Services Dropdown Styles --- */
+.nav-item.dropdown {
+  position: relative;
+}
+
+.nav-link.dropdown-toggle {
+  /* Inherits general .nav-link styles */
+}
+
+.dropdown-menu {
+  position: absolute;
+  top: 100%; /* Position below the toggle */
+  left: 0; /* Align to the left */
+  z-index: 1000;
+  display: none; /* Hidden by default */
+  float: left;
+  min-width: 160px; /* Minimum width */
+  padding: 10px 0;
+  margin: 2px 0 0;
+  font-size: 1rem;
+  color: #333;
+  text-align: left;
+  list-style: none;
+  background-color: #fff; /* White background */
+  background-clip: padding-box;
+  border: 1px solid rgba(0, 0, 0, 0.15); /* Subtle border */
+  border-radius: 0.25rem;
+  box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.175); /* Dropdown shadow */
+}
+
+.nav-item.dropdown:hover .dropdown-menu {
+  display: block; /* Show on hover */
+}
+
+.dropdown-item {
+  display: block;
+  width: 100%;
+  padding: 8px 16px;
+  clear: both;
+  font-weight: 400;
+  color: #333;
+  text-align: inherit;
+  text-decoration: none;
+  white-space: nowrap;
+  background-color: transparent;
+  border: 0;
+  transition: background-color 0.2s ease;
+}
+
+.dropdown-item:hover,
+.dropdown-item:focus {
+  color: #161f83; /* Darker text on hover */
+  text-decoration: none;
+  background-color: #f8f9fa; /* Light background on hover */
+}
+
+/* Responsive adjustments for dropdown (optional) */
+@media (max-width: 768px) {
+  .nav-item.dropdown .dropdown-menu {
+    position: static; /* Stack on mobile */
+    float: none;
+    width: auto;
+    margin-top: 10px; /* Space below toggle */
+    background-color: transparent; /* Transparent background on mobile */
+    border: none;
+    box-shadow: none;
+  }
+
+  .nav-item.dropdown:hover .dropdown-menu {
+    display: block; /* Still show on hover/focus for accessibility */
+  }
+
+  .dropdown-item {
+    padding: 8px 20px; /* Adjust padding on mobile */
+    color: white; /* White text on mobile */
+  }
+
+  .dropdown-item:hover,
+  .dropdown-item:focus {
+    background-color: rgba(255, 255, 255, 0.1); /* Subtle hover on mobile */
+    color: white; /* Keep text white on hover */
+  }
+}

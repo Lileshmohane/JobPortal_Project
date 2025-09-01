@@ -1,0 +1,589 @@
+        * {
+            box-sizing: border-box;
+        }
+
+        .home-container {
+            padding: 0;
+            position: relative;
+            overflow: hidden;
+            background: none; /* Ensure no background is set here */
+            min-height: calc(100vh - 70px - 200px); /* Adjust based on navbar and new footer height (200px) */
+        }
+
+        .home-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="25" cy="25" r="1" fill="rgba(255,255,255,0.1)"/><circle cx="75" cy="75" r="1" fill="rgba(255,255,255,0.05)"/><circle cx="50" cy="10" r="0.5" fill="rgba(255,255,255,0.1)"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
+            pointer-events: none;
+        }
+
+        /* Common Section Styles */
+        .hero-section,
+        .trending-categories-section,
+        .jobs-by-role-section,
+        .recruiter-section,
+        .testimonials-section {
+            background: #ffffff;
+            padding: 4rem 0;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Common Section Title Styles */
+        h3, .section-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #1a73e8; /* Google blue color for better visibility */
+            margin-bottom: 3rem;
+            position: relative;
+            text-align: center;
+            background: none;
+            -webkit-text-fill-color: initial;
+            text-shadow: none;
+            animation: none;
+        }
+
+        h3::after, .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, #1a73e8, #34a853);
+            margin: 1rem auto;
+            border-radius: 2px;
+            animation: none;
+        }
+
+        /* Hero Section */
+        .hero-section {
+            background: #ffffff;
+            padding: 6rem 0;
+            text-align: center;
+            max-height: 400px;
+        }
+
+        .hero-title {
+            font-size: 3rem;
+            font-weight: 700;
+            color: #1a73e8;
+            margin-bottom: 1rem;
+        }
+
+        .hero-subtitle {
+            font-size: 1.2rem;
+            color: #555;
+            margin-bottom: 2rem;
+        }
+
+        /* Search Bar Container Styles */
+        .search-bar-container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: #ffffff;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+        }
+
+        .search-bar-container .row {
+            align-items: center;
+            margin: 0;
+        }
+
+        .search-bar-container .col-md,
+        .search-bar-container .col-md-auto {
+            padding: 0 10px;
+        }
+
+        .search-bar-container .form-control,
+        .search-bar-container .form-select {
+            height: 50px;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 0.75rem 1rem;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            background-color: #f8fafc;
+        }
+
+        .search-bar-container .form-control:focus,
+        .search-bar-container .form-select:focus {
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+            background-color: #ffffff;
+        }
+
+        .search-bar-container .form-select {
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23343a40' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M2 5l6 6 6-6'/%3e%3c/svg%3e");
+            background-repeat: no-repeat;
+            background-position: right 1rem center;
+            background-size: 16px 12px;
+            padding-right: 2.5rem;
+        }
+
+        .search-bar-container .btn-primary {
+            height: 50px;
+            padding: 0.75rem 2rem;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 8px;
+            background-color: #3b82f6;
+            border-color: #3b82f6;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+            min-width: 120px;
+        }
+
+        .search-bar-container .btn-primary:hover {
+            background-color: #2563eb;
+            border-color: #2563eb;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2);
+        }
+
+        /* Trending Categories Section */
+        .trending-categories-section {
+            background: #ffffff;
+        }
+
+        .category-slider {
+            width: 100%;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .category-track {
+            display: flex;
+            width: fit-content;
+            animation: categorySlide 20s linear infinite;
+            gap: 20px;
+            padding: 1rem 0;
+        }
+
+        .category-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            flex-shrink: 0;
+            width: 120px;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .category-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            background: #e9ecef;
+        }
+
+        .category-item i {
+            font-size: 2rem;
+            color: #007bff;
+            margin-bottom: 10px;
+        }
+
+        .category-item span {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #333;
+        }
+
+        /* Jobs by Role Section */
+        .jobs-by-role-section {
+            background: #ffffff;
+        }
+
+        .role-item.card {
+            background: #ffffff;
+            border-radius: 8px;
+            border: 1px solid #dee2e6;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .role-item.card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            border-color: #007bff;
+        }
+
+        .role-item .card-body {
+            padding: 1.5rem;
+            text-align: center;
+        }
+
+        .role-item i {
+            font-size: 2.5rem;
+            color: #007bff;
+            margin-bottom: 10px;
+        }
+
+        .role-item .card-title {
+            font-size: 1rem;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 0;
+        }
+
+        /* Recruiter Section */
+        .recruiter-section {
+            background: #ffffff;
+        }
+
+        .recruiter-slider {
+            width: 100%;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .recruiter-track {
+            display: flex;
+            width: calc(200px * 6);
+            animation: slide 12s linear infinite;
+            gap: 20px;
+        }
+
+        .recruiter-img {
+            width: 150px;
+            height: 150px;
+            object-fit: contain;
+            background: #ffffff;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin: 0 25px;
+            flex-shrink: 0;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+            border: 1px solid #dee2e6;
+        }
+
+        .recruiter-img:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            border-color: #007bff;
+        }
+
+        /* Testimonials Section */
+        .testimonials-section {
+            background: #ffffff;
+            padding: 2rem 0;
+        }
+
+        .testimonial-card {
+            max-width: 450px;
+            margin: 0 auto;
+            border: none;
+            background: #ffffff;
+            border-radius: 12px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+            border: 1px solid #dee2e6;
+        }
+
+        .testimonial-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            border-color: #007bff;
+        }
+
+        .testimonial-card .card-body {
+            padding: 1.25rem;
+        }
+
+        .testimonial-card .row {
+            align-items: center;
+        }
+
+        .testimonial-card img {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 2px solid #007bff;
+            padding: 2px;
+            background: white;
+        }
+
+        .testimonial-card .card-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 0.25rem;
+        }
+
+        .testimonial-card .card-text {
+            color: #666;
+            line-height: 1.4;
+            margin-bottom: 0.75rem;
+            font-size: 0.9rem;
+        }
+
+        .testimonial-card .text-muted {
+            font-size: 0.8rem;
+            color: #666;
+        }
+
+        /* Carousel Controls */
+        .carousel-controls {
+            display: flex;
+            justify-content: center;
+            gap: 0.75rem;
+            margin-top: 1.25rem;
+        }
+
+        .prev-btn, .next-btn {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #007bff;
+            border: none;
+            color: white;
+            transition: all 0.3s ease;
+            padding: 0;
+        }
+
+        .prev-btn:hover, .next-btn:hover {
+            background: #0056b3;
+            transform: scale(1.1);
+        }
+
+        .prev-btn i, .next-btn i {
+            font-size: 0.9rem;
+        }
+
+        /* Rating Stars */
+        .rating {
+            color: #ffd700;
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Animations */
+        @keyframes categorySlide {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        @keyframes slide {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(calc(-200px * 3)); }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .hero-title {
+                font-size: 2.5rem;
+            }
+
+            .hero-subtitle {
+                font-size: 1rem;
+            }
+
+            .search-bar-container {
+                padding: 15px;
+            }
+
+            .search-bar-container .row {
+                gap: 10px;
+            }
+
+            .search-bar-container .col-md,
+            .search-bar-container .col-md-auto {
+                padding: 0 5px;
+            }
+
+            .search-bar-container .form-control,
+            .search-bar-container .form-select,
+            .search-bar-container .btn-primary {
+                height: 45px;
+                font-size: 0.95rem;
+            }
+
+            .category-item,
+            .recruiter-img {
+                width: 120px;
+                height: 120px;
+                margin: 0 15px;
+            }
+
+            .testimonial-card {
+                max-width: 100%;
+            }
+
+            .testimonial-card img {
+                width: 60px;
+                height: 60px;
+            }
+
+            .testimonial-card .card-body {
+                padding: 1rem;
+            }
+
+            .testimonial-card .card-title {
+                font-size: 1rem;
+            }
+            
+            .testimonial-card .card-text {
+                font-size: 0.85rem;
+            }
+            
+            .testimonial-card .text-muted {
+                font-size: 0.75rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .section-title {
+                font-size: 1.6rem;
+            }
+
+            .search-bar-container {
+                padding: 10px;
+            }
+
+            .search-bar-container .form-control,
+            .search-bar-container .form-select,
+            .search-bar-container .btn-primary {
+                height: 40px;
+                font-size: 0.9rem;
+            }
+
+            .search-bar-container .btn-primary {
+                padding: 0.5rem 1.5rem;
+            }
+
+            .category-item,
+            .recruiter-img {
+                width: 100px;
+                height: 100px;
+                padding: 1rem;
+                margin: 0 10px;
+            }
+
+            .testimonial-card .card-body {
+                padding: 1rem;
+            }
+        }
+
+        /* Floating Elements */
+        .floating-shapes {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: 0;
+        }
+
+        .shape {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .shape:nth-child(1) {
+            width: 60px;
+            height: 60px;
+            top: 10%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+
+        .shape:nth-child(2) {
+            width: 40px;
+            height: 40px;
+            top: 70%;
+            right: 15%;
+            animation-delay: 2s;
+        }
+
+        .shape:nth-child(3) {
+            width: 80px;
+            height: 80px;
+            bottom: 20%;
+            left: 20%;
+            animation-delay: 4s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(180deg); }
+        }
+
+        /* Styles for the suggestion list */
+        .suggestion-list {
+            position: absolute;
+            z-index: 1000;
+            background-color: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            max-height: 200px;
+            overflow-y: auto;
+            width: 100%;
+            margin-top: 5px;
+            left: 0;
+            right: 0;
+        }
+
+        .suggestion-item {
+            padding: 12px 15px;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+            font-size: 1rem;
+            color: #333;
+            border-bottom: 1px solid #f0f4f8;
+        }
+
+        .suggestion-item:last-child {
+            border-bottom: none;
+        }
+
+        .suggestion-item:hover {
+            background-color: #f0f4f8;
+            color: #007bff;
+        }
+
+        /* Add styles for the input container to handle positioning */
+        .search-bar-container .col-md {
+            position: relative;
+        }
+
+        /* Ensure the input and suggestions are properly aligned */
+        .search-bar-container .form-control {
+            width: 100%;
+            position: relative;
+        }
+
+        /* Add a subtle animation for the suggestions */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .suggestion-list {
+            animation: fadeIn 0.2s ease-out;
+        }
+    

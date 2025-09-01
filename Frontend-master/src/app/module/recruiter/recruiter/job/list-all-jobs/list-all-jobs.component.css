@@ -1,0 +1,460 @@
+/* Container and Background */
+.container-fluid {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  min-height: 100vh;
+  padding: 2rem 0;
+  position: relative;
+}
+
+.container-fluid::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: 
+    radial-gradient(circle at 30% 20%, rgba(255, 255, 255, 0.1) 0%, transparent 50%),
+    radial-gradient(circle at 70% 80%, rgba(255, 255, 255, 0.1) 0%, transparent 50%),
+    radial-gradient(circle at 20% 70%, rgba(255, 255, 255, 0.05) 0%, transparent 50%);
+  pointer-events: none;
+}
+
+/* Header Styling */
+.text-center h4 {
+  color: white;
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 2rem;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+  position: relative;
+  z-index: 1;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.text-center h4::after {
+  content: '';
+  position: absolute;
+  bottom: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100px;
+  height: 3px;
+  background: linear-gradient(45deg, #ffffff, rgba(255, 255, 255, 0.5));
+  border-radius: 2px;
+}
+
+/* Main Card Styling */
+.card {
+  background: rgba(255, 255, 255, 0.95) !important;
+  backdrop-filter: blur(15px);
+  border: none !important;
+  border-radius: 25px !important;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+  overflow: hidden;
+  transition: all 0.3s ease;
+  position: relative;
+  z-index: 1;
+  padding: 0;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.2);
+}
+
+/* Table Container */
+.card {
+  padding: 2rem;
+  margin-top: 1rem;
+}
+
+/* Table Styling */
+.table {
+  margin-bottom: 0;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+  background: white;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+/* Table Header */
+.table thead {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  position: relative;
+}
+
+.table thead::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+  pointer-events: none;
+}
+
+.table thead th {
+  color: white;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding: 1.5rem 1rem;
+  border: none;
+  font-size: 0.9rem;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+  position: relative;
+  z-index: 1;
+}
+
+.table thead th:first-child {
+  border-radius: 15px 0 0 0;
+}
+
+.table thead th:last-child {
+  border-radius: 0 15px 0 0;
+}
+
+/* Table Body */
+.table tbody {
+  background: white;
+}
+
+.table tbody tr {
+  transition: all 0.3s ease;
+  border: none;
+  position: relative;
+}
+
+.table tbody tr::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  background: transparent;
+  transition: all 0.3s ease;
+}
+
+.table tbody tr:hover {
+  background: linear-gradient(135deg, rgba(102, 126, 234, 0.08) 0%, rgba(118, 75, 162, 0.08) 100%);
+  transform: translateX(5px);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+}
+
+.table tbody tr:hover::before {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.table tbody td {
+  padding: 1.2rem 1rem;
+  vertical-align: middle;
+  border: none;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+  color: #2c3e50;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+.table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.table tbody tr:last-child td:first-child {
+  border-radius: 0 0 0 15px;
+}
+
+.table tbody tr:last-child td:last-child {
+  border-radius: 0 0 15px 0;
+}
+
+/* Column-specific Styling */
+/* Job Code */
+.table tbody td:nth-child(1) {
+  font-weight: 700;
+  color: #667eea;
+  font-family: 'Courier New', monospace;
+  background: rgba(102, 126, 234, 0.05);
+  border-radius: 8px;
+  text-align: center;
+  font-size: 0.95rem;
+}
+
+/* Job Title */
+.table tbody td:nth-child(2) {
+  font-weight: 600;
+  color: #2c3e50;
+  font-size: 1.05rem;
+}
+
+/* Job Description */
+.table tbody td:nth-child(3) {
+  color: #5a6c7d;
+  line-height: 1.6;
+  max-width: 250px;
+  word-wrap: break-word;
+}
+
+/* Skill Name */
+.table tbody td:nth-child(4) {
+  font-weight: 600;
+  color: #764ba2;
+  background: rgba(118, 75, 162, 0.05);
+  border-radius: 8px;
+  text-align: center;
+}
+
+/* Action Buttons */
+.table tbody td:nth-child(5),
+.table tbody td:nth-child(6) {
+  text-align: center;
+  padding: 1rem 0.5rem;
+}
+
+/* Button Styling */
+.btn {
+  border-radius: 20px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding: 8px 16px;
+  transition: all 0.3s ease;
+  border: none;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  font-size: 0.8rem;
+  min-width: 120px;
+}
+
+.btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+}
+
+.btn:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+/* Warning Button (Close Job) */
+.btn-warning {
+  background: linear-gradient(45deg, #f39c12, #e67e22);
+  color: white;
+}
+
+.btn-warning:hover:not(:disabled) {
+  background: linear-gradient(45deg, #e67e22, #d35400);
+}
+
+.btn-warning:disabled {
+  background: #bdc3c7;
+  color: #7f8c8d;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* Info Button (Applications) */
+.btn-info {
+  background: linear-gradient(45deg, #3498db, #2980b9);
+  color: white;
+}
+
+.btn-info:hover:not(:disabled) {
+  background: linear-gradient(45deg, #2980b9, #21618c);
+}
+
+.btn-info:disabled {
+  background: #bdc3c7;
+  color: #7f8c8d;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* Striped Rows Enhancement */
+.table-striped tbody tr:nth-of-type(odd) {
+  background: rgba(248, 249, 250, 0.6);
+}
+
+.table-striped tbody tr:nth-of-type(even) {
+  background: rgba(255, 255, 255, 0.8);
+}
+
+/* Responsive Design */
+@media (max-width: 1200px) {
+  .table tbody td:nth-child(3) {
+    max-width: 200px;
+  }
+  
+  .btn {
+    min-width: 100px;
+    font-size: 0.75rem;
+    padding: 6px 12px;
+  }
+}
+
+@media (max-width: 992px) {
+  .col-6 {
+    flex: 0 0 90%;
+    max-width: 90%;
+  }
+  
+  .col-3 {
+    flex: 0 0 5%;
+    max-width: 5%;
+  }
+}
+
+@media (max-width: 768px) {
+  .container-fluid {
+    padding: 1rem 0;
+  }
+  
+  .col-6 {
+    flex: 0 0 100%;
+    max-width: 100%;
+  }
+  
+  .col-3 {
+    display: none;
+  }
+  
+  .card {
+    padding: 1rem;
+    margin: 0.5rem;
+  }
+  
+  .text-center h4 {
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+  }
+  
+  .table thead th,
+  .table tbody td {
+    padding: 0.8rem 0.5rem;
+    font-size: 0.8rem;
+  }
+  
+  .table tbody td:nth-child(3) {
+    max-width: 150px;
+  }
+  
+  .btn {
+    min-width: 80px;
+    font-size: 0.7rem;
+    padding: 5px 8px;
+  }
+  
+  /* Stack buttons on very small screens */
+  .table tbody td:nth-child(5),
+  .table tbody td:nth-child(6) {
+    padding: 0.5rem 0.25rem;
+  }
+}
+
+@media (max-width: 576px) {
+  .table {
+    font-size: 0.75rem;
+  }
+  
+  .btn {
+    display: block;
+    width: 100%;
+    margin-bottom: 0.25rem;
+    min-width: auto;
+  }
+  
+  .table tbody td:nth-child(5),
+  .table tbody td:nth-child(6) {
+    padding: 0.5rem 0.25rem;
+  }
+}
+
+/* Loading Animation */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.card {
+  animation: fadeInUp 0.6s ease-out;
+}
+
+.table tbody tr {
+  animation: fadeInUp 0.4s ease-out;
+}
+
+.table tbody tr:nth-child(1) { animation-delay: 0.1s; }
+.table tbody tr:nth-child(2) { animation-delay: 0.15s; }
+.table tbody tr:nth-child(3) { animation-delay: 0.2s; }
+.table tbody tr:nth-child(4) { animation-delay: 0.25s; }
+.table tbody tr:nth-child(5) { animation-delay: 0.3s; }
+
+/* Empty State */
+.table tbody:empty::after {
+  content: 'No jobs found';
+  display: block;
+  text-align: center;
+  padding: 3rem;
+  color: #6c757d;
+  font-style: italic;
+  font-size: 1.1rem;
+}
+
+/* Job Status Indicators */
+.table tbody tr[data-status="closed"] {
+  opacity: 0.6;
+}
+
+.table tbody tr[data-status="closed"] td {
+  color: #6c757d;
+}
+
+/* Horizontal Scroll for Mobile */
+.card {
+  overflow-x: auto;
+}
+
+.table {
+  min-width: 800px;
+}
+
+@media (max-width: 768px) {
+  .table {
+    min-width: 700px;
+  }
+}
+
+/* Print Styles */
+@media print {
+  .container-fluid {
+    background: white !important;
+  }
+  
+  .card {
+    box-shadow: none !important;
+    border: 1px solid #ddd !important;
+  }
+  
+  .table thead {
+    background: #f8f9fa !important;
+  }
+  
+  .table thead th {
+    color: #000 !important;
+  }
+  
+  .btn {
+    display: none;
+  }
+}

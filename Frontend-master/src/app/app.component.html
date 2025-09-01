@@ -1,0 +1,205 @@
+<div>
+  <!-- Enhanced Navbar with Glassmorphism Effect -->
+  <nav class="navbar navbar-expand-md fixed-top">
+    <div class="container-fluid px-4">
+      <!-- Brand with Animation -->
+      <a class="navbar-brand" routerLink="/">
+        <img src="assets/kodvix-logo.png" alt="Company Logo">
+      </a>
+
+      <!-- Toggle Button with Custom Styling -->
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent"
+        aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navbarSupportedContent">
+        <ul class="navbar-nav ms-auto mb-2 mb-lg-0 gap-2">
+          <li class="nav-item">
+            <a class="nav-link" routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}" (click)="closeMenu()">
+              <i class="fas fa-home"></i> Home
+            </a>
+          </li>
+
+          <!-- <li class="nav-item">
+            <a class="nav-link" routerLink="/about" routerLinkActive="active" (click)="closeMenu()">
+              <i class="fas fa-info-circle"></i> About Us
+            </a>
+          </li> -->
+
+          <!-- Services Dropdown -->
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="servicesDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+               Services
+            </a>
+            <ul class="dropdown-menu" aria-labelledby="servicesDropdown">
+              <li><a class="dropdown-item" routerLink="/services/resume" (click)="closeMenu()">Resume</a></li>
+              <li><a class="dropdown-item" routerLink="/services/find-job" (click)="closeMenu()">Find Job</a></li>
+              <!-- Add other service links here -->
+            </ul>
+          </li>
+
+          <!-- Job Dropdown -->
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="jobDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+              <i class="fas fa-briefcase"></i> Job
+            </a>
+            <ul class="dropdown-menu" aria-labelledby="jobDropdown">
+              <li><a class="dropdown-item" routerLink="/job/track-applied" (click)="closeMenu()">Track Applied Job</a></li>
+              <li><a class="dropdown-item" routerLink="/job/for-you" (click)="closeMenu()">Job for You</a></li>
+              <!-- Add other job links here -->
+            </ul>
+          </li>
+
+          <li class="nav-item" *ngIf="!isLoggedIn; else loggedOut">
+            <a class="nav-link login-btn px-4 py-2" routerLink="/login" (click)="closeMenu()">
+              <i class="fas fa-sign-in-alt"></i> Login
+            </a>
+          </li>
+          <!-- Original commented out signup button -->
+          <!-- <li class="nav-item" *ngIf="!isLoggedIn">
+            <a class="nav-link signup-btn px-4 py-2" data-bs-toggle="modal" data-bs-target="#signUp" (click)="closeMenu()">
+              <i class="fas fa-user-plus"></i> Sign Up
+            </a>
+          </li> -->
+          
+          <!-- New Register Button -->
+          <li class="nav-item" *ngIf="!isLoggedIn">
+            <a class="nav-link register-btn px-4 py-2" routerLink="/register" (click)="closeMenu()">
+              <i class="fas fa-user-plus"></i> Register
+            </a>
+          </li>
+
+          <ng-template #loggedOut>
+            <li class="nav-item">
+              <a class="nav-link logout-btn px-4 py-2" routerLink="/" (click)="logOut(); closeMenu()">
+                <i class="fas fa-sign-out-alt"></i> Log Out
+              </a>
+            </li>
+          </ng-template>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Content with Top Padding -->
+  <div class="main-content">
+    <router-outlet></router-outlet>
+  </div>
+
+  <!-- Enhanced Footer with Modern Design -->
+  <footer class="footer">
+    <div class="container-fluid px-5">
+      <div class="footer-content">
+        <!-- Combined Footer Content Row -->
+        <div class="footer-row">
+          <!-- Combined Navigate and Contact Info Column (Left/Middle) -->
+          <div class="footer-col-navigate-contact text-center first-footer">
+            <!-- Navigation Links (in a row) -->
+            <h5 class="footer-section-title mb-3">Navigate</h5>
+            <ul class="footer-nav-links">
+              <li>
+                <a routerLink="/" class="footer-link" (click)="closeMenu()">
+                  <i class="fas fa-home"></i> Home
+                </a>
+              </li>
+              <li>
+                <a routerLink="/about" class="footer-link" (click)="closeMenu()">
+                  <i class="fas fa-info-circle"></i> About Us
+                </a>
+              </li>
+              <li>
+                <a routerLink="/career" class="footer-link" (click)="closeMenu()">
+                  <i class="fas fa-briefcase"></i> Career
+                </a>
+              </li>
+              <li>
+                <a routerLink="/contact" class="footer-link" (click)="closeMenu()">
+                  <i class="fas fa-envelope"></i> Contact
+                </a>
+              </li>
+            </ul>
+
+            <!-- Contact Info Section -->
+             <div class="row">
+              <h5 class="footer-section-title col-12 text-center">Contact Info</h5>
+              <div class="contact-info-row">
+                <p class="mb-0"><i class="fas fa-envelope me-2"></i>info@Kodvix.com</p>
+                <p class="mb-0"><i class="fas fa-phone me-2"></i> +123-456-7890</p>
+                <p class="mb-0"><i class="fas fa-map-marker-alt me-2"></i>Contact Us LN, City Gandhi Nagar, Indore Madhya Pradesh</p>
+              </div>
+             </div>
+          </div>
+
+          <!-- Connect With Us Section (Right Side) -->
+       
+
+
+        </div>
+           <div class=" row">
+           
+            <div class="column">
+            <div class="social-links">
+                             
+              <h5 class="footer-section-title column">Connect With Us</h5>
+
+              <a href="#" class="social-link facebook">
+                <i class="fab fa-facebook-f"></i>
+              </a>
+              <a href="#" class="social-link twitter">
+                <i class="fab fa-twitter"></i>
+              </a>
+              <a href="#" class="social-link linkedin">
+                <i class="fab fa-linkedin-in"></i>
+              </a>
+            </div>
+
+            </div>
+          </div>
+        <!-- Divider -->
+        <hr class="footer-divider">
+  
+        <!-- Copyright Section -->
+        <div class="row">
+          <div class="col-12 text-center">
+            <p class="copyright-text">
+              <i class="fas fa-copyright"></i> 2025 Kodvix Technologies. All Rights Reserved.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<!-- Add Custom CSS Animation -->
+<style>
+  @keyframes gradient-shift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  /* Smooth scrolling for the page */
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #1a1a1a;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: linear-gradient(45deg, #007bff, #28a745);
+    border-radius: 10px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(45deg, #0056b3, #1e7e34);
+  }
+</style>
